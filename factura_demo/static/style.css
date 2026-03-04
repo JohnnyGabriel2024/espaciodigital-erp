@@ -1,0 +1,70 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f7;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.factura {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.factura-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+h1 {
+    color: #1a5276;
+}
+
+h2 {
+    color: #1a5276;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2e86c1;
+}
+
+@media print {
+    button {
+        display: none;
+    }
+}

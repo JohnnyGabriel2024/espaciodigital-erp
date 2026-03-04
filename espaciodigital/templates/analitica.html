@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Analítica Ejecutiva</h1>
+
+
+<div class="card">
+
+<h2>Comparativa Compras vs Ventas</h2>
+
+{% set total = compras + ventas if compras + ventas > 0 else 1 %}
+
+{% set compras_pct = compras / total * 100 %}
+{% set ventas_pct = ventas / total * 100 %}
+
+<div style="margin-bottom:15px">
+
+<div>Compras ($ {{ fmt(compras) }})</div>
+
+<div style="background:#d6eaf8;height:22px;border-radius:4px;">
+<div style="width:{{ compras_pct }}%;background:#2e86c1;height:22px;border-radius:4px;"></div>
+</div>
+
+</div>
+
+<div>
+
+<div>Ventas ($ {{ fmt(ventas) }})</div>
+
+<div style="background:#d5f5e3;height:22px;border-radius:4px;">
+<div style="width:{{ ventas_pct }}%;background:#27ae60;height:22px;border-radius:4px;"></div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>% Compras por Proveedor</h2>
+
+{% set total_compras = proveedores | sum(attribute='total') if proveedores else 1 %}
+
+{% for p in proveedores %}
+
+{% set pct = (p.total / total_compras * 100) if total_compras > 0 else 0 %}
+
+<div style="margin-bottom:12px">
+
+<div style="display:flex;justify-content:space-between;">
+<span>{{ p.nombre }}</span>
+<span>$ {{ fmt(p.total) }} ({{ "%.1f"|format(pct) }}%)</span>
+</div>
+
+<div style="background:#f2f3f4;height:20px;border-radius:4px;">
+<div style="width:{{ pct }}%;background:#3498db;height:20px;border-radius:4px;"></div>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Top 5 Productos Más Vendidos</h2>
+
+{% set max_vendido = top_productos[0].total if top_productos else 1 %}
+
+{% for p in top_productos %}
+
+{% set pct = (p.total / max_vendido * 100) if max_vendido > 0 else 0 %}
+
+<div style="margin-bottom:12px">
+
+<div style="display:flex;justify-content:space-between;">
+<span>{{ p.nombre }}</span>
+<span>{{ p.total }}</span>
+</div>
+
+<div style="background:#f2f3f4;height:20px;border-radius:4px;">
+<div style="width:{{ pct }}%;background:#8e44ad;height:20px;border-radius:4px;"></div>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Inventario Valorizado por Categoría</h2>
+
+{% for c in categorias %}
+
+{% set pct = (c.total / max_categoria * 100) if max_categoria > 0 else 0 %}
+
+<div style="margin-bottom:12px">
+
+<div style="display:flex;justify-content:space-between;">
+<span>{{ c.nombre }}</span>
+<span>$ {{ fmt(c.total) }}</span>
+</div>
+
+<div style="background:#f2f3f4;height:20px;border-radius:4px;">
+<div style="width:{{ pct }}%;background:#f39c12;height:20px;border-radius:4px;"></div>
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+{% endblock %}
