@@ -394,6 +394,32 @@ td:last-child {
     text-align: right;
 }
 
+14.1 NAVBAR RESPONSIVE MÓVIL OBLIGATORIA
+
+La barra de navegación debe ser completamente funcional en dispositivos móviles.
+
+Cuando el ancho de pantalla sea inferior a 768px,
+el menú de navegación debe transformarse automáticamente
+en un menú hamburguesa.
+
+El botón hamburguesa debe:
+
+• aparecer en el extremo derecho de la navbar
+• utilizar JavaScript puro
+• no utilizar frameworks
+• no utilizar librerías externas
+• no utilizar Bootstrap
+
+Al activarse el botón hamburguesa:
+
+• el menú debe desplegarse verticalmente
+• ocupar el ancho disponible
+• mantener el mismo orden de rutas definido en la sección 2
+
+El comportamiento responsive es obligatorio.
+
+Si el menú oculta opciones o las vuelve inaccesibles en móvil → sistema inválido.
+
 15. ENTREGA INTEGRAL OBLIGATORIA
 
 Después de que el usuario indique rubro y nombre del negocio:
